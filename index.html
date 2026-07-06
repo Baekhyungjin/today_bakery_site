@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘도빵집 | 홍대입구역 근처 동네 베이커리</title>
+  <meta name="description" content="홍대입구역 근처, 매일 아침 직접 구운 빵과 선물 세트, 단체 주문을 안내하는 오늘도빵집 홈페이지입니다." />
+  <style>
+    :root {
+      --cream: #fbf5ed;
+      --cream-2: #fff8ec;
+      --beige: #dcc9b3;
+      --beige-2: #f2e6d7;
+      --brown: #724725;
+      --brown-dark: #39210e;
+      --brown-soft: #8b5a2b;
+      --orange: #d59b65;
+      --text: #542f14;
+      --muted: #726151;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(78, 45, 22, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --max: 1120px;
+      --hero-max: 1360px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.8;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .section {
+      position: relative;
+      padding: 100px 24px;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--brown-soft);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      color: var(--brown-dark);
+      font-size: clamp(32px, 4.5vw, 62px);
+      line-height: 1.22;
+      letter-spacing: -0.055em;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      color: var(--brown-dark);
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1.32;
+      letter-spacing: -0.045em;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      color: var(--brown-dark);
+      font-size: 20px;
+      line-height: 1.45;
+      letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 17px;
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: var(--brown);
+      color: var(--cream-2);
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 10px 24px rgba(114, 71, 37, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 14px 30px rgba(114, 71, 37, 0.28);
+      background: var(--brown-dark);
+    }
+
+    .btn-light {
+      background: var(--cream-2);
+      color: var(--brown-dark);
+      box-shadow: 0 10px 24px rgba(57, 33, 14, 0.16);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 245, 237, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220, 201, 179, 0.55);
+    }
+
+    .header-inner {
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      min-height: 78px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 154px;
+    }
+
+    .logo img {
+      width: 156px;
+      height: 44px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      white-space: nowrap;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--brown-dark);
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .insta-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--brown);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 80vh;
+      padding: 0 24px;
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--cream) 0%, var(--cream) 46%, rgba(251,245,237,0.5) 58%, rgba(251,245,237,0) 72%), var(--cream);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: -260px;
+      bottom: -340px;
+      width: 860px;
+      height: 860px;
+      background-image: url("src/deco-blob.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.6;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--hero-max));
+      min-height: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 45% 55%;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 92px 0;
+    }
+
+    .hero-copy p {
+      max-width: 560px;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 760px;
+      margin-right: calc((100vw - min(100vw, var(--hero-max))) / -2);
+      overflow: hidden;
+      border-bottom-left-radius: 46px;
+      isolation: isolate;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 760px;
+      object-fit: cover;
+      object-position: center right;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--cream) 0%, rgba(251,245,237,0.75) 16%, rgba(251,245,237,0.1) 45%, rgba(251,245,237,0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 560px;
+      margin-top: 42px;
+    }
+
+    .trust-card {
+      min-height: 112px;
+      padding: 16px 12px;
+      border: 1px solid rgba(220, 201, 179, 0.78);
+      border-radius: 18px;
+      background: rgba(255, 248, 236, 0.72);
+      box-shadow: 0 12px 26px rgba(78, 45, 22, 0.08);
+      text-align: center;
+    }
+
+    .trust-card strong {
+      display: block;
+      color: var(--brown-dark);
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .trust-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .deco {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    .pattern-section {
+      background-color: var(--beige-2);
+      background-image: url("src/deco-pattern.png");
+      background-size: 360px 360px;
+      background-repeat: repeat;
+    }
+
+    .section-divider {
+      position: absolute;
+      z-index: 0;
+      left: 50%;
+      top: -105px;
+      width: 560px;
+      height: 240px;
+      transform: translateX(-50%);
+      background-image: url("src/deco-divider.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.36;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .concern-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 42px;
+    }
+
+    .concern-card,
+    .soft-card,
+    .review-card,
+    .price-card,
+    .step-card,
+    .faq-item {
+      border: 1px solid rgba(220, 201, 179, 0.72);
+      border-radius: var(--radius-md);
+      background: rgba(255, 248, 236, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .concern-card {
+      min-height: 230px;
+      padding: 34px 28px;
+      text-align: center;
+    }
+
+    .line-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(213, 155, 101, 0.64);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brown);
+    }
+
+    .line-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .promise {
+      background: var(--cream);
+    }
+
+    .promise::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      left: 6%;
+      bottom: 44px;
+      width: 330px;
+      height: 330px;
+      background-image: url("src/deco-flourish.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.34;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .promise-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .soft-card {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 24px;
+    }
+
+    .proof {
+      background: linear-gradient(180deg, var(--beige-2), var(--cream));
+    }
+
+    .proof::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: -240px;
+      top: 30px;
+      width: 650px;
+      height: 650px;
+      background-image: url("src/deco-bread.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.08;
+      animation: float 12s ease-in-out infinite reverse;
+    }
+
+    .center-head {
+      max-width: 760px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .badge-card {
+      padding: 14px;
+      border-radius: 28px;
+      background: rgba(255, 248, 236, 0.88);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(220, 201, 179, 0.72);
+    }
+
+    .badge-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .case-section {
+      background: var(--cream);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .case-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      min-height: 360px;
+      box-shadow: var(--shadow);
+      background: var(--beige-2);
+    }
+
+    .case-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    .case-card.cut img {
+      clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+    }
+
+    .case-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 248, 236, 0.88);
+      backdrop-filter: blur(8px);
+    }
+
+    .voice {
+      background: var(--beige-2);
+    }
+
+    .voice-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .voice-feature {
+      position: relative;
+      min-height: 460px;
+    }
+
+    .voice-feature .circle-main {
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      margin: 0 auto;
+      border: 12px solid rgba(255, 248, 236, 0.9);
+    }
+
+    .voice-feature .circle-small {
+      position: absolute;
+      right: 0;
+      bottom: 10px;
+      width: 170px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      border: 10px solid var(--cream-2);
+    }
+
+    .review-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .review-card {
+      padding: 24px;
+    }
+
+    .stars {
+      display: block;
+      color: var(--orange);
+      letter-spacing: 0.12em;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      background: var(--cream);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .price-card {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .price-card img {
+      width: 100%;
+      aspect-ratio: 1.15;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .price-card strong {
+      display: block;
+      color: var(--brown-dark);
+      font-size: 20px;
+      margin: 8px 0;
+    }
+
+    .steps {
+      background: linear-gradient(180deg, var(--cream), var(--beige-2));
+    }
+
+    .steps-shell {
+      position: relative;
+      padding: 42px;
+      border-radius: 34px;
+      background: rgba(255, 248, 236, 0.68);
+      border: 1px solid rgba(220, 201, 179, 0.82);
+      box-shadow: var(--shadow);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 30px 16px 24px;
+      text-align: center;
+      box-shadow: none;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .step-num {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .faq {
+      background: var(--cream);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      padding: 20px 22px;
+      box-shadow: none;
+      background: rgba(255, 248, 236, 0.78);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      color: var(--brown-dark);
+      font-weight: 900;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--brown);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .faq-image img {
+      width: 100%;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-section {
+      background: var(--brown);
+      color: var(--cream-2);
+      text-align: center;
+    }
+
+    .cta-section::before,
+    .cta-section::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 260px;
+      height: 260px;
+      background-image: url("src/deco-bread.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.12;
+    }
+
+    .cta-section::before {
+      left: -40px;
+      bottom: -50px;
+    }
+
+    .cta-section::after {
+      right: -20px;
+      top: -60px;
+      transform: rotate(18deg);
+    }
+
+    .cta-section h2,
+    .cta-section p {
+      color: var(--cream-2);
+    }
+
+    .footer {
+      position: relative;
+      background: var(--brown-dark);
+      color: rgba(255, 248, 236, 0.88);
+      padding: 70px 24px 34px;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: -180px;
+      bottom: -220px;
+      width: 560px;
+      height: 560px;
+      background-image: url("src/deco-blob.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.12;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.8fr 1.3fr 0.9fr;
+      gap: 46px;
+    }
+
+    .footer h2,
+    .footer h3 {
+      color: var(--cream-2);
+    }
+
+    .footer-logo img {
+      width: 176px;
+      height: 54px;
+      object-fit: contain;
+      object-position: left center;
+      filter: brightness(1.45) contrast(0.9);
+      margin-bottom: 18px;
+    }
+
+    .footer-list {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px 16px;
+      font-size: 14px;
+    }
+
+    .footer-list dt {
+      color: var(--beige);
+      font-weight: 900;
+    }
+
+    .footer-list dd {
+      margin: 0;
+    }
+
+    .map-card {
+      min-height: 180px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(251,245,237,0.85), rgba(220,201,179,0.85));
+      color: var(--brown-dark);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+    }
+
+    .map-pin {
+      width: 48px;
+      height: 48px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--orange);
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .map-pin::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      left: 16px;
+      top: 16px;
+    }
+
+    .copyright {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--max));
+      margin: 36px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(251, 245, 237, 0.12);
+      color: rgba(255, 248, 236, 0.62);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(0, -24px, 0) rotate(3deg);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .nav {
+        gap: 18px;
+        font-size: 14px;
+      }
+
+      .header-meta span {
+        display: none;
+      }
+
+      .hero-inner,
+      .intro-grid,
+      .promise-grid,
+      .voice-layout,
+      .faq-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 0 20px 52px;
+      }
+
+      .hero-inner {
+        min-height: auto;
+      }
+
+      .hero-copy {
+        padding: 74px 0 38px;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+        margin-right: 0;
+        border-radius: 28px;
+      }
+
+      .hero-visual img {
+        min-height: 460px;
+      }
+
+      .badge-grid,
+      .case-grid,
+      .price-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 64px 20px;
+      }
+
+      .header-inner {
+        min-height: 66px;
+        padding: 10px 18px;
+      }
+
+      .logo img {
+        width: 124px;
+        height: 38px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      p {
+        font-size: 16px;
+      }
+
+      .hero {
+        min-height: auto;
+        background: var(--cream);
+      }
+
+      .hero::before {
+        left: -330px;
+        bottom: 160px;
+        width: 720px;
+        height: 720px;
+      }
+
+      .hero-copy {
+        padding: 58px 0 34px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .trust-row,
+      .concern-cards,
+      .badge-grid,
+      .case-grid,
+      .price-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-row {
+        margin-top: 28px;
+      }
+
+      .concern-card {
+        min-height: auto;
+      }
+
+      .soft-card {
+        grid-template-columns: 1fr;
+      }
+
+      .line-icon {
+        margin-left: 0;
+      }
+
+      .steps-shell {
+        padding: 34px 18px;
+      }
+
+      .voice-feature {
+        min-height: 350px;
+      }
+
+      .voice-feature .circle-main {
+        width: min(100%, 330px);
+      }
+
+      .voice-feature .circle-small {
+        width: 120px;
+      }
+
+      .footer-list {
+        grid-template-columns: 92px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="오늘도빵집 홈">
+        <img src="src/logo.png" alt="오늘도빵집 로고" />
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#bread">빵 소개</a>
+        <a href="#gift">선물세트</a>
+        <a href="#store">매장 안내</a>
+        <a href="#reviews">고객 후기</a>
+        <a href="#contact">문의</a>
+      </nav>
+      <div class="header-meta">
+        <span>홍대입구역 도보 3분</span>
+        <a class="insta-mark" href="https://www.instagram.com/bread_today" aria-label="인스타그램 bread_today">IG</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="bread">
+      <div class="hero-inner">
+        <div class="hero-copy fade-in">
+          <p class="eyebrow">홍대입구역 인근 동네 베이커리</p>
+          <h1>홍대입구역 근처,<br />오늘 아침 구운 빵을 만나는 동네 베이커리</h1>
+          <p>매일 아침 직접 굽고, 당일 판매를 원칙으로 합니다. 선물용 빵 세트와 단체 주문도 예산과 용도에 맞춰 친절하게 안내해 드립니다.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://www.instagram.com/bread_today">인스타그램 DM 문의하기</a>
+          </div>
+          <div class="trust-row" aria-label="오늘도빵집 신뢰 정보">
+            <div class="trust-card"><strong>2021</strong><span>홍대입구역 인근 운영</span></div>
+            <div class="trust-card"><strong>08:00</strong><span>매일 아침 굽기</span></div>
+            <div class="trust-card"><strong>20,000원~</strong><span>선물 세트 상담</span></div>
+          </div>
+        </div>
+        <div class="hero-visual fade-in">
+          <img src="src/fv.jpg" alt="아침 햇살이 들어오는 따뜻한 베이커리 매장과 갓 구운 빵" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section pattern-section">
+      <div class="container fade-in">
+        <div class="center-head">
+          <p class="eyebrow">고객의 고민 공감</p>
+          <h2>빵을 고를 때, 이런 걱정 해보셨나요?</h2>
+          <p class="muted">사진만 보고 고르기에는 신선함, 선물 포장, 가격이 모두 신경 쓰입니다.</p>
+        </div>
+        <div class="concern-cards">
+          <article class="concern-card">
+            <div class="line-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 15c0-4.2 3.2-7 8-7s8 2.8 8 7v3H4v-3Z"/><path d="M8 10c.6 1.2 1.4 1.8 2.6 2"/><path d="M12 9.5c.6 1.3 1.4 2 2.8 2.4"/></svg>
+            </div>
+            <h3>오래된 빵이면 어떡하지?</h3>
+            <p class="muted">겉으로는 맛있어 보여도 실제로 퍽퍽하면 하루가 아쉬워집니다.</p>
+          </article>
+          <article class="concern-card">
+            <div class="line-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M12 9v11"/><path d="M4 13h16"/><path d="M8 9c-2-2-1.2-4 1-4 1.6 0 2.4 1.4 3 4"/><path d="M16 9c2-2 1.2-4-1-4-1.6 0-2.4 1.4-3 4"/></svg>
+            </div>
+            <h3>선물 구성이 민망하지 않을까?</h3>
+            <p class="muted">받는 사람이 좋아할 구성이 아니라면 예쁜 포장도 소용없습니다.</p>
+          </article>
+          <article class="concern-card">
+            <div class="line-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 7h12"/><path d="M7 11h10"/><path d="M9 15h6"/><path d="M8 4h8l3 16H5L8 4Z"/></svg>
+            </div>
+            <h3>가격이 부담스럽지 않을까?</h3>
+            <p class="muted">대략적인 가격을 모르고 문의하면 괜히 망설이게 됩니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section promise">
+      <span class="section-divider" aria-hidden="true"></span>
+      <div class="container promise-grid fade-in">
+        <div>
+          <p class="eyebrow">해결 약속</p>
+          <h2>오늘도빵집은 많이 만들기보다, 오늘 맛있게 먹을 만큼 굽습니다</h2>
+          <p class="muted">오래 진열하는 방식보다 매일 아침 직접 굽는 방식으로 신선함을 지킵니다.</p>
+        </div>
+        <div class="promise-list">
+          <article class="soft-card">
+            <div class="line-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16h14"/><path d="M6 16c0-4 2.8-7 6-7s6 3 6 7v2H6v-2Z"/><path d="M9 9V6"/><path d="M12 8V5"/><path d="M15 9V6"/></svg></div>
+            <div><h3>매일 아침 직접 굽습니다</h3><p class="muted">식빵, 바게트, 크루아상, 소금빵을 아침부터 준비합니다.</p></div>
+          </article>
+          <article class="soft-card">
+            <div class="line-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><path d="M21 12a9 9 0 1 1-4-7.5"/><path d="M19 3v5h-5"/></svg></div>
+            <div><h3>당일 판매를 원칙으로 합니다</h3><p class="muted">필요한 만큼 굽고, 오래 쌓아두는 진열을 줄입니다.</p></div>
+          </article>
+          <article class="soft-card">
+            <div class="line-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M12 9v11"/><path d="M4 13h16"/><path d="M8 6c1.5 0 2.5 1 4 3 1.5-2 2.5-3 4-3"/></svg></div>
+            <div><h3>받는 사람 기준으로 구성합니다</h3><p class="muted">보기 좋은 구성보다 실제로 맛있게 먹을 구성을 먼저 제안합니다.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof">
+      <div class="container fade-in">
+        <div class="center-head">
+          <p class="eyebrow">전문성 근거</p>
+          <h2>2021년부터 홍대입구역 인근에서 매일 아침 빵을 굽고 있습니다</h2>
+          <p class="muted">숫자와 운영 원칙으로 오늘도빵집의 신뢰 기준을 보여드립니다.</p>
+        </div>
+        <div class="badge-grid">
+          <article class="badge-card"><img src="src/badge-1.png" alt="매일 아침 08시 굽기 배지" /></article>
+          <article class="badge-card"><img src="src/badge-2.png" alt="2021년부터 홍대입구역 인근 운영 배지" /></article>
+          <article class="badge-card"><img src="src/badge-3.png" alt="당일 판매 원칙 배지" /></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section" id="store">
+      <div class="container fade-in">
+        <div class="intro-grid">
+          <div>
+            <p class="eyebrow">실제 사례</p>
+            <h2>출근길 한 끼부터 선물 세트까지, 필요한 상황에 맞춰 준비합니다</h2>
+            <p class="muted">매장 구매, 선물 포장, 단체 주문까지 실제 이용 장면을 떠올리기 쉽게 구성했습니다.</p>
+          </div>
+          <div class="case-grid">
+            <article class="case-card">
+              <img src="src/case-1.jpg" alt="베이커리 매장에서 빵과 커피를 전달하는 장면" />
+              <div class="case-caption"><h3>출근길 세트</h3><p class="muted">빵과 커피를 함께 준비</p></div>
+            </article>
+            <article class="case-card cut">
+              <img src="src/case-2.jpg" alt="선물용 빵 세트를 포장하는 장면" />
+              <div class="case-caption"><h3>선물 포장</h3><p class="muted">예산과 용도에 맞춘 구성</p></div>
+            </article>
+            <article class="case-card">
+              <img src="src/case-3.jpg" alt="선물용 빵 세트 포장을 마무리하는 장면" />
+              <div class="case-caption"><h3>단체 주문</h3><p class="muted">인원에 맞춰 깔끔하게 준비</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section voice" id="reviews">
+      <div class="container voice-layout fade-in">
+        <div class="voice-feature">
+          <img class="circle-main" src="src/voice-1.jpg" alt="빵을 들고 미소 짓는 고객" />
+          <img class="circle-small" src="src/voice-2.jpg" alt="선물 상자를 들고 미소 짓는 고객" />
+        </div>
+        <div>
+          <p class="eyebrow">고객 후기</p>
+          <h2>손님들이 좋아해 주신 이유</h2>
+          <div class="review-list">
+            <article class="review-card">
+              <span class="stars">★★★★★</span>
+              <h3>출근길에 매일 와요</h3>
+              <p class="muted">빵 향이 좋고 식감이 좋아서 커피와 함께 사기 좋습니다.</p>
+            </article>
+            <article class="review-card">
+              <span class="stars">★★★★★</span>
+              <h3>선물용으로 딱이에요</h3>
+              <p class="muted">받는 사람이 좋아할 조합으로 친절하게 추천해 줬습니다.</p>
+            </article>
+            <article class="review-card">
+              <span class="stars">★★★★★</span>
+              <h3>회사 단체 주문도 편했어요</h3>
+              <p class="muted">예산과 인원에 맞춰 깔끔하게 준비해 줘서 만족스러웠습니다.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section price" id="gift">
+      <div class="container fade-in">
+        <div class="center-head">
+          <p class="eyebrow">요금 및 서비스 안내</p>
+          <h2>매일 먹는 빵부터 선물 세트까지, 필요한 만큼 고를 수 있습니다</h2>
+          <p class="muted">문의 전에 가격대를 가늠할 수 있도록 기본 범위를 먼저 안내합니다.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <img src="src/case-1.jpg" alt="기본 빵류" />
+            <h3>기본 빵류</h3>
+            <strong>3,000원~6,000원대</strong>
+            <p class="muted">식빵, 바게트, 크루아상, 소금빵</p>
+          </article>
+          <article class="price-card">
+            <img src="src/voice-3.jpg" alt="케이크와 디저트" />
+            <h3>케이크·디저트</h3>
+            <strong>5,000원~35,000원대</strong>
+            <p class="muted">케이크, 쿠키, 타르트 등</p>
+          </article>
+          <article class="price-card">
+            <img src="src/voice-1.jpg" alt="커피와 음료" />
+            <h3>커피·음료</h3>
+            <strong>3,500원~6,000원대</strong>
+            <p class="muted">커피, 라테, 음료</p>
+          </article>
+          <article class="price-card">
+            <img src="src/case-3.jpg" alt="선물 세트와 단체 주문" />
+            <h3>선물 세트·단체 주문</h3>
+            <strong>20,000원부터 상담</strong>
+            <p class="muted">예산과 용도에 맞춘 구성</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps">
+      <div class="container fade-in">
+        <div class="steps-shell">
+          <div class="center-head" style="margin-bottom:0;">
+            <p class="eyebrow">신청 절차</p>
+            <h2>선물 세트와 단체 주문은 이렇게 진행됩니다</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-num">1</span><h3>문의</h3><p class="muted">원하는 날짜와 용도 전달</p></article>
+            <article class="step-card"><span class="step-num">2</span><h3>확인</h3><p class="muted">인원과 예산 확인</p></article>
+            <article class="step-card"><span class="step-num">3</span><h3>제안</h3><p class="muted">맞춤 구성과 가격 안내</p></article>
+            <article class="step-card"><span class="step-num">4</span><h3>예약</h3><p class="muted">구성 확인 후 예약 완료</p></article>
+            <article class="step-card"><span class="step-num">5</span><h3>수령</h3><p class="muted">매장에서 편하게 수령</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="container faq-grid fade-in">
+        <div>
+          <p class="eyebrow">자주 나오는 걱정과 답변</p>
+          <h2>문의 전에 많이 물어보는 질문</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>정말 오늘 구운 빵인가요?</summary>
+              <p>매일 아침 직접 굽고, 당일 판매를 원칙으로 운영합니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>선물용 포장도 가능한가요?</summary>
+              <p>예산, 받는 사람, 용도에 맞춰 보기 좋고 먹기 좋은 구성을 안내합니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>단체 주문은 언제까지 문의해야 하나요?</summary>
+              <p>수량과 구성에 따라 달라질 수 있어 필요한 날짜를 먼저 알려주시면 가장 빠르게 확인해 드립니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>예산에 맞춰 구성할 수 있나요?</summary>
+              <p>20,000원부터 상담 가능하며 인원과 상황에 맞춰 제안합니다.</p>
+            </details>
+          </div>
+        </div>
+        <div class="faq-image">
+          <img src="src/case-3.jpg" alt="선물용 빵 세트 포장 이미지" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="contact">
+      <div class="container fade-in">
+        <h2>오늘 구운 빵, 편하게 문의해 주세요</h2>
+        <p>선물 세트와 단체 주문도 예산에 맞춰 안내해 드립니다.</p>
+        <div style="margin-top:30px;">
+          <a class="btn btn-light" href="https://www.instagram.com/bread_today">인스타그램 DM 문의하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="src/logo.png" alt="오늘도빵집 로고" />
+        <p>매일 아침 직접 굽는 홍대입구역 인근 동네 베이커리입니다.</p>
+        <p style="margin-top:18px; color:var(--beige); font-weight:800;">@bread_today</p>
+      </div>
+      <div>
+        <h3>기본 정보</h3>
+        <dl class="footer-list">
+          <dt>사업자명</dt><dd>오늘도빵집</dd>
+          <dt>대표자</dt><dd>김하늘</dd>
+          <dt>주소</dt><dd>서울특별시 마포구 와우산로 123, 1층</dd>
+          <dt>전화번호</dt><dd>02-345-6789</dd>
+          <dt>이메일</dt><dd>breadtoday@example.com</dd>
+          <dt>영업시간</dt><dd>매일 08:00~20:00, 월요일 휴무</dd>
+          <dt>서비스 지역</dt><dd>서울 마포구, 홍대입구역 인근</dd>
+          <dt>문의 방법</dt><dd>전화 문의 또는 인스타그램 DM</dd>
+        </dl>
+      </div>
+      <div class="map-card" aria-label="매장 위치 안내">
+        <div class="map-pin"></div>
+        <h3>홍대입구역 도보 3분</h3>
+        <p>서울특별시 마포구 와우산로 123, 1층</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 오늘도빵집. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
